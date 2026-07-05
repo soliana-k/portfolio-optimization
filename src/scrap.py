@@ -12,14 +12,19 @@ class ExtractFinancialData:
         self.df = None
 
     def extract_data(self):
-        self.df = yf.download(self.ticker, start='2015-01-01', end='2026-06-30', progress=False, multi_level_index=False)
-        
-        
-        print(f"Data successfully extracted for: {self.ticker}")
-        self.df = self.df.reset_index()
-        self.df['Ticker']=self.ticker
-        return self.df
+        try:
+            self.df = yf.download(self.ticker, start='2015-01-01', end='2026-06-30', progress=False, multi_level_index=False)
+            
+            
+            print(f"Data successfully extracted for: {self.ticker}")
+            self.df = self.df.reset_index()
+            self.df['Ticker']=self.ticker
+            return self.df
+        except Exception as e:
+            print(f'this exception occured {e}')
+            raise
     
+
     def data_summary(self):
         print('=' * 70)
         print(self.df.describe())
